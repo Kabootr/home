@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces — deep neutral with a hint of warmth */
+  --color-bg: #0a0a0b;
+  --color-surface: #121215;
+  --color-surface-2: #1a1a1f;
+  --color-surface-3: #24242b;
+  --color-border: #26262d;
+  --color-border-strong: #3a3a44;
+
+  /* Text */
+  --color-text: #f5f5f7;
+  --color-muted: #a1a1aa;
+  --color-subtle: #71717a;
+
+  /* Sunset accents — Arc-inspired warm gradient */
+  --color-peach: #ffb78c;
+  --color-coral: #ff7a6b;
+  --color-pink: #ec4899;
+  --color-magenta: #c026d3;
+
+  /* Per-tool accent stops (used in bento cards) */
+  --color-pixel-from: #4f46e5;
+  --color-pixel-to: #06b6d4;
+  --color-pdf-from: #f97316;
+  --color-pdf-to: #dc2626;
+  --color-soon-from: #10b981;
+  --color-soon-to: #6366f1;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-coral) 35%, transparent);
+    color: var(--color-text);
+  }
+
+  /* Custom scrollbar — minimal */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-3);
+    border-radius: 999px;
+    border: 2px solid var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-border-strong); }
+}
+
+@layer utilities {
+  /* The sunset wordmark / hero gradient */
+  .text-sunset {
+    background: linear-gradient(
+      100deg,
+      var(--color-peach) 0%,
+      var(--color-coral) 35%,
+      var(--color-pink) 70%,
+      var(--color-magenta) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-sunset {
+    background: linear-gradient(
+      100deg,
+      var(--color-peach) 0%,
+      var(--color-coral) 35%,
+      var(--color-pink) 70%,
+      var(--color-magenta) 100%
+    );
+  }
+
+  /* Subtle inner ring used on cards & buttons */
+  .ring-inset-soft {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, white 6%, transparent);
+  }
+
+  /* Grain overlay for hero — keeps gradients from looking plastic */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    z-index: 1;
+  }
+  .grain > * { position: relative; z-index: 2; }
+
+  /* Glow used behind hero pigeon */
+  .glow-sunset {
+    background: radial-gradient(
+      55% 55% at 50% 40%,
+      color-mix(in oklab, var(--color-coral) 55%, transparent),
+      color-mix(in oklab, var(--color-magenta) 30%, transparent) 45%,
+      transparent 75%
+    );
+    filter: blur(60px);
+  }
+}

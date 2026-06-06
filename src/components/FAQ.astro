@@ -1,0 +1,55 @@
+---
+const faqs = [
+  {
+    q: "Is it really free?",
+    a: "Yes — no accounts, no ads, no upsell. The studio is a side project; the tools are built to be useful, not monetized.",
+  },
+  {
+    q: "How is this actually private?",
+    a: "Your files never leave your machine. Every tool is a static page running JavaScript inside your browser tab. No upload step, no server processing — so there's nothing for us to leak.",
+  },
+  {
+    q: "Does it work offline?",
+    a: "Most tools keep working after the page loads. Drop in an image with your Wi-Fi off — Pixel still works.",
+  },
+  {
+    q: "Why \"kabootr\"?",
+    a: "Kabootr is a stylized take on कबूतर — the Hindi word for pigeon. A homing pigeon always finds its way back to its owner. Same idea, but for your files.",
+  },
+];
+---
+
+<section id="faq" class="relative scroll-mt-20 border-t border-border/60 py-24 sm:py-28">
+  <div class="mx-auto max-w-3xl px-6">
+    <div class="mb-12 text-center">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-muted"
+      >
+        <span class="h-1 w-1 rounded-full bg-magenta"></span>
+        FAQ
+      </span>
+      <h2 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+        Reasonable questions, real answers.
+      </h2>
+    </div>
+
+    <div class="divide-y divide-border/70 overflow-hidden rounded-3xl border border-border bg-surface">
+      {faqs.map((f, i) => (
+        <details class="group" open={i === 0}>
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 px-7 py-5 text-left transition-colors hover:bg-surface-2"
+          >
+            <span class="text-base font-medium tracking-tight sm:text-lg">{f.q}</span>
+            <span
+              class="ml-auto inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border text-muted transition-transform duration-300 group-open:rotate-45 group-open:border-coral group-open:text-coral"
+              aria-hidden="true"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="px-7 pb-6 text-muted leading-relaxed">{f.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+{
+  // Workers Static Assets deploy — no Worker code, just serve dist/.
+  // Add a `main` entry later if you want server-side logic.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kabootr",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

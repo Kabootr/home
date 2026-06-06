@@ -1,0 +1,142 @@
+---
+import PigeonMark from "./PigeonMark.astro";
+---
+
+<section class="relative overflow-hidden">
+  {/* Sunset glow backdrop + soft grid */}
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute left-1/2 top-[-12rem] h-[36rem] w-[60rem] -translate-x-1/2 glow-sunset opacity-70"
+    >
+    </div>
+    <div
+      class="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+    >
+    </div>
+  </div>
+
+  <div class="grain mx-auto max-w-6xl px-6 pt-20 pb-24 sm:pt-28 sm:pb-32 md:pt-36">
+    <div class="flex justify-center">
+      <a
+        href="#tools"
+        class="group mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3.5 py-1.5 text-xs text-muted ring-inset-soft backdrop-blur transition-colors hover:border-border-strong hover:text-text"
+      >
+        <span class="relative flex h-1.5 w-1.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-75"
+          ></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-coral"
+          ></span>
+        </span>
+        <span>2 tools live · more in flight</span>
+        <svg
+          class="transition-transform group-hover:translate-x-0.5"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+
+    <h1
+      class="mx-auto max-w-4xl text-center text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+    >
+      Local-first tools,
+      <br class="hidden sm:block" />
+      <span class="text-sunset">delivered by pigeon.</span>
+    </h1>
+
+    <p
+      class="mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed text-muted sm:text-xl"
+    >
+      Kabootr is a studio of tiny, browser-only tools. Edit images, slice PDFs,
+      and more — without ever uploading a file to a server.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="#tools"
+        class="inline-flex items-center gap-2 rounded-full bg-sunset px-5 py-3 text-sm font-semibold text-bg shadow-[0_0_40px_-10px_rgba(236,72,153,0.7)] transition-transform hover:-translate-y-0.5"
+      >
+        Open a tool
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 5l7 7-7 7"></path>
+        </svg>
+      </a>
+      <a
+        href="#why"
+        class="inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-5 py-3 text-sm font-semibold text-text ring-inset-soft backdrop-blur transition-colors hover:border-border-strong hover:bg-surface-2"
+      >
+        Why local-first
+      </a>
+    </div>
+
+    <div
+      class="mx-auto mt-14 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs text-subtle"
+    >
+      <span class="inline-flex items-center gap-2">
+        <span class="h-1 w-1 rounded-full bg-coral"></span>
+        0 signups
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="h-1 w-1 rounded-full bg-pink"></span>
+        0 servers touching your files
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="h-1 w-1 rounded-full bg-magenta"></span>
+        0 trackers
+      </span>
+    </div>
+
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute right-6 top-28 hidden md:block lg:right-20"
+    >
+      <span class="drift inline-block opacity-90">
+        <PigeonMark size={56} sunset />
+      </span>
+    </div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-6 bottom-32 hidden md:block lg:left-20"
+    >
+      <span class="drift-rev inline-block opacity-70 [transform:scaleX(-1)]">
+        <PigeonMark size={40} sunset />
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(-4deg); }
+  }
+  @keyframes driftRev {
+    0%, 100% { transform: scaleX(-1) translateY(0) rotate(0deg); }
+    50% { transform: scaleX(-1) translateY(-10px) rotate(4deg); }
+  }
+  .drift { animation: drift 7s ease-in-out infinite; }
+  .drift-rev { animation: driftRev 8s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drift, .drift-rev { animation: none; }
+  }
+</style>

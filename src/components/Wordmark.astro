@@ -1,0 +1,28 @@
+---
+import PigeonMark from "./PigeonMark.astro";
+
+interface Props {
+  class?: string;
+  size?: "sm" | "md" | "lg";
+}
+const { class: className = "", size = "md" } = Astro.props;
+
+const dim = size === "sm" ? 22 : size === "lg" ? 36 : 28;
+const text = size === "sm" ? "text-base" : size === "lg" ? "text-2xl" : "text-lg";
+---
+
+<a
+  href="/"
+  class={`group inline-flex items-center gap-2.5 ${className}`}
+  aria-label="Kabootr home"
+>
+  <span
+    class="text-coral transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]"
+  >
+    <PigeonMark size={dim} />
+  </span>
+  <span class={`font-semibold tracking-tight ${text}`}>
+    kabootr
+    <span class="text-subtle">.studio</span>
+  </span>
+</a>

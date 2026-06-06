@@ -1,0 +1,83 @@
+---
+import ToolCard from "./ToolCard.astro";
+import PixelIcon from "./icons/PixelIcon.astro";
+import PdfIcon from "./icons/PdfIcon.astro";
+import SparkleIcon from "./icons/SparkleIcon.astro";
+import MailIcon from "./icons/MailIcon.astro";
+---
+
+<section id="tools" class="relative scroll-mt-20 py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-6">
+    {/* Section header */}
+    <div class="mb-14 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-muted"
+        >
+          <span class="h-1 w-1 rounded-full bg-coral"></span>
+          The flock
+        </span>
+        <h2 class="mt-4 max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
+          A small, growing flock of tools.
+        </h2>
+        <p class="mt-3 max-w-xl text-muted">
+          Every kabootr runs entirely in your browser. Open it, do the thing,
+          close the tab. We never see your files.
+        </p>
+      </div>
+    </div>
+
+    {/* Bento grid */}
+    <div class="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-6">
+      <ToolCard
+        name="Pixel"
+        domain="pixel.kabootr.com"
+        description="A fast, browser-native image editor. Crop, resize, compress, convert formats, and tweak colors — without uploading a single byte."
+        href="https://pixel.kabootr.com"
+        accentFrom="#4f46e5"
+        accentTo="#06b6d4"
+        tag="Live"
+        span="lg:col-span-4"
+        featured
+      >
+        <PixelIcon slot="icon" size={26} />
+      </ToolCard>
+
+      <ToolCard
+        name="PDF"
+        domain="pdf.kabootr.com"
+        description="Merge, split, rotate, and compress PDFs locally."
+        href="https://pdf.kabootr.com"
+        accentFrom="#f97316"
+        accentTo="#dc2626"
+        tag="Live"
+        span="lg:col-span-2"
+      >
+        <PdfIcon slot="icon" size={26} />
+      </ToolCard>
+
+      <ToolCard
+        name="More tools in flight"
+        description="A QR generator, a color picker, a Markdown-to-anything converter, a CSV cleaner. Coming as I build them."
+        accentFrom="#10b981"
+        accentTo="#6366f1"
+        tag="Soon"
+        span="lg:col-span-3"
+      >
+        <SparkleIcon slot="icon" size={26} />
+      </ToolCard>
+
+      <ToolCard
+        name="Got an idea?"
+        description="Tell me what tiny tool would make your day. If it fits the flock, I'll build it."
+        href="mailto:hello@kabootr.studio?subject=Tool%20idea%20for%20kabootr"
+        accentFrom="#c026d3"
+        accentTo="#ec4899"
+        tag="Idea"
+        span="lg:col-span-3"
+      >
+        <MailIcon slot="icon" size={26} />
+      </ToolCard>
+    </div>
+  </div>
+</section>

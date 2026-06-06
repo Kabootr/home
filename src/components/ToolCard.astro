@@ -1,0 +1,121 @@
+---
+interface Props {
+  name: string;
+  domain?: string;
+  description: string;
+  href?: string;
+  /** Accent gradient stops — used for icon tint, hover ring, corner glow */
+  accentFrom: string;
+  accentTo: string;
+  tag?: "Live" | "Beta" | "Soon" | "Idea";
+  /** Tailwind class string for grid placement (col/row spans) */
+  span?: string;
+  /** When true, layout uses a bigger heading + extra padding (feature card) */
+  featured?: boolean;
+}
+
+const {
+  name,
+  domain,
+  description,
+  href,
+  accentFrom,
+  accentTo,
+  tag = "Live",
+  span = "lg:col-span-3",
+  featured = false,
+} = Astro.props;
+
+const tagStyles: Record<NonNullable<Props["tag"]>, string> = {
+  Live: "text-emerald-300 bg-emerald-500/10 border-emerald-500/30",
+  Beta: "text-amber-300 bg-amber-500/10 border-amber-500/30",
+  Soon: "text-zinc-400 bg-zinc-500/10 border-zinc-500/30",
+  Idea: "text-violet-300 bg-violet-500/10 border-violet-500/30",
+};
+
+const isLink = !!href;
+const Tag = isLink ? "a" : "div";
+const linkProps = isLink
+  ? { href, target: href!.startsWith("http") ? "_blank" : "_self", rel: "noopener" }
+  : {};
+
+const gradientBg = `linear-gradient(135deg, ${accentFrom}, ${accentTo})`;
+const gradientGlow = `radial-gradient(60% 60% at 100% 0%, ${accentFrom}33 0%, transparent 65%)`;
+---
+
+<Tag
+  {...linkProps}
+  class={`group relative isolate flex flex-col overflow-hidden rounded-3xl border border-border bg-surface ring-inset-soft transition-all duration-300 hover:-translate-y-1 hover:border-border-strong ${
+    featured ? "p-8 sm:p-10" : "p-7"
+  } ${span} ${isLink ? "cursor-pointer" : ""}`}
+>
+  {/* Corner accent glow */}
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 opacity-40 transition-opacity duration-500 group-hover:opacity-100"
+    style={`background: ${gradientGlow};`}
+  >
+  </div>
+
+  {/* Top row: icon + tag */}
+  <div class="mb-6 flex items-start justify-between">
+    <div
+      class="flex h-12 w-12 items-center justify-center rounded-2xl text-bg shadow-[0_10px_30px_-10px] transition-transform duration-300 group-hover:scale-105"
+      style={`background: ${gradientBg}; --tw-shadow-color: ${accentTo}66;`}
+    >
+      <slot name="icon" />
+    </div>
+
+    <span
+      class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider ${tagStyles[tag]}`}
+    >
+      {tag === "Live" && (
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px] shadow-emerald-400/80"></span>
+      )}
+      {tag}
+    </span>
+  </div>
+
+  {/* Title + domain */}
+  <div class="mb-2">
+    <h3 class={`font-semibold tracking-tight ${featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}>
+      {name}
+    </h3>
+    {domain && (
+      <p class="mt-1 font-mono text-xs text-subtle">{domain}</p>
+    )}
+  </div>
+
+  {/* Description */}
+  <p class={`text-muted leading-relaxed ${featured ? "text-base sm:text-lg" : "text-sm"}`}>
+    {description}
+  </p>
+
+  {/* Footer CTA */}
+  <div class="mt-6 flex items-center justify-between">
+    <span class="text-sm font-medium text-text">
+      {isLink ? "Open tool" : tag === "Soon" ? "In flight" : "Tell us"}
+    </span>
+    <span
+      class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-bg/50 text-text transition-transform duration-300 group-hover:translate-x-1 group-hover:border-border-strong"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        {isLink ? (
+          <path d="M7 17 17 7M7 7h10v10" />
+        ) : (
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        )}
+      </svg>
+    </span>
+  </div>
+</Tag>

@@ -1,6 +1,10 @@
 # build output
 dist/
 
+# wrangler / cloudflare local state
+.wrangler/
+worker-configuration.d.ts
+
 # generated types
 .astro/
 

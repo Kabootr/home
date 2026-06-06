@@ -1,0 +1,80 @@
+---
+import Wordmark from "./Wordmark.astro";
+const year = new Date().getFullYear();
+---
+
+<footer class="relative border-t border-border/60">
+  {/* subtle sunset gradient line */}
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pink/50 to-transparent"
+  >
+  </div>
+
+  <div class="mx-auto max-w-6xl px-6 py-16">
+    <div class="grid gap-12 sm:grid-cols-2 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <Wordmark size="md" />
+        <p class="mt-4 max-w-sm text-sm text-muted leading-relaxed">
+          A studio of local-first tools. Built in a browser tab, made to stay there.
+        </p>
+        <p class="mt-6 font-mono text-xs text-subtle">
+          © {year} kabootr.studio · made with care
+        </p>
+      </div>
+
+      <div>
+        <h4 class="mb-4 font-mono text-[11px] uppercase tracking-widest text-subtle">Tools</h4>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a
+              href="https://pixel.kabootr.com"
+              target="_blank"
+              rel="noopener"
+              class="text-muted transition-colors hover:text-text"
+              >Pixel <span class="text-subtle">— images</span></a
+            >
+          </li>
+          <li>
+            <a
+              href="https://pdf.kabootr.com"
+              target="_blank"
+              rel="noopener"
+              class="text-muted transition-colors hover:text-text"
+              >PDF <span class="text-subtle">— documents</span></a
+            >
+          </li>
+          <li>
+            <span class="text-subtle">More in flight…</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="mb-4 font-mono text-[11px] uppercase tracking-widest text-subtle">Studio</h4>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="#why" class="text-muted transition-colors hover:text-text">Why kabootr</a>
+          </li>
+          <li>
+            <a href="#faq" class="text-muted transition-colors hover:text-text">FAQ</a>
+          </li>
+          <li>
+            <a
+              href="mailto:hello@kabootr.studio"
+              class="text-muted transition-colors hover:text-text">hello@kabootr.studio</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener"
+              class="text-muted transition-colors hover:text-text">GitHub</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
